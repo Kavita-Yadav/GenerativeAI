@@ -24,7 +24,7 @@ It helps users understand:
 - What the agent is designed to do.
 - How the agent performs its tasks.
 - The overall purpose and functionality of the agent.
-
+<img width="1236" height="524" alt="Screenshot 2026-12-20 at 9 44 07 am" src="https://github.com/user-attachments/assets/34f27553-ede0-4aa9-acd8-3fccba4b836c" />
 ---
 
 ## 2. Configuration
@@ -49,6 +49,8 @@ The **General** section provides basic information about the agent.
 | Description | Provides a short explanation of the agent's purpose and functionality. |
 | Add Questions | Allows you to configure a list of suggested questions to help users start conversations with the agent. |
 | Artifact Data | Enables or disables the use of artifact data to help the agent generate responses. |
+
+<img width="940" height="790" alt="Screenshot 2026-12-20 at 9 44 31 am" src="https://github.com/user-attachments/assets/e31d18a9-3827-4f72-ba7a-c499876bed05" />
 
 ### 2.2 Instructions
 
@@ -115,6 +117,8 @@ These limits help prevent the agent from running indefinitely or consuming exces
 
 Agent execution stops when a configured limit is reached.
 
+<img width="652" height="781" alt="Screenshot 2026-12-20 at 9 45 16 am" src="https://github.com/user-attachments/assets/db845d18-a768-4995-8e33-af05504c48c3" />
+
 ---
 
 ### 2.3 Tools
@@ -158,6 +162,10 @@ This can be useful when building agents that answer questions based on documents
 
 Custom tools allow you to extend the agent's capabilities by defining functions that the agent can invoke during execution.
 
+<img width="1316" height="695" alt="Screenshot 2026-12-20 at 9 46 15 am" src="https://github.com/user-attachments/assets/0692d8b5-210e-48ed-ae09-45c90c0187c6" />
+
+<img width="1312" height="358" alt="Screenshot 2026-12-20 at 9 46 30 am" src="https://github.com/user-attachments/assets/16363f87-0fb8-4dfe-ae67-5449f35a7f44" />
+
 ---
 
 ### 2.4 Skills
@@ -200,6 +208,8 @@ Access is managed using roles.
 - Manage access-level security.
 
 This helps ensure that only authorised users can access and use the agent.
+
+<img width="896" height="203" alt="Screenshot 2026-12-20 at 9 46 50 am" src="https://github.com/user-attachments/assets/d17fbb9a-a75a-401b-9812-38933b2dcf30" />
 
 ---
 
@@ -325,6 +335,9 @@ It can be used to:
 5. Monitor token consumption.
 6. Identify configuration issues.
 7. Investigate errors and failures.
+
+<img width="1301" height="788" alt="Screenshot 2026-12-20 at 9 47 45 am" src="https://github.com/user-attachments/assets/588e1506-4a8e-462b-9f8e-96b10683febe" />
+
 
 ---
 
