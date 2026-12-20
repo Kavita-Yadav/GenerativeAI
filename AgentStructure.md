@@ -64,6 +64,7 @@ flowchart TD
     subgraph Models["models/ — AI Model Wrappers"]
         LLM["llm_client.py<br/>(Routing, Retries, Fallbacks)"]
         Embed["embeddings.py<br/>(Embedding Model Wrapper)"]
+        Models["models/ — AI Model Wrappers"]
     end
 
     subgraph Obs["utils/ & logs/ — Observability & Audit"]
