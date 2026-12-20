@@ -61,7 +61,7 @@ flowchart TD
         OrderTool["order_lookup.py<br/>(Typed Local Tools)"]
     end
 
-    subgraph Models["models/ — AI Model Wrappers"]
+    subgraph
         LLM["llm_client.py<br/>(Routing, Retries, Fallbacks)"]
         Embed["embeddings.py<br/>(Embedding Model Wrapper)"]
         Models["models/ — AI Model Wrappers"]
