@@ -15,10 +15,28 @@
   * Input/Output Guardrails: Blocks prompt injections, redacts PII, and validates structured outputs before returning them to the user.
   * Tracing & Evals: Logs every LLM call, token cost, latency, and tool argument using tools like LangSmith, Arize Phoenix, or OpenTelemetry.
 
-## 2. Choosing the Right PatternKeep the design as simple as the task allows before adding multi-agent complexity:PatternBest ForSingle ReAct 
-AgentStandard assistants (e.g., order tracking, Q&A) with 3–8 tools.Router + SpecialistsDistinct intents (e.g., billing vs. technical support) 
-that need separate prompts and tools.Supervisor / Multi-AgentComplex workflows where one planner splits work across parallel sub-agents.
-Human-in-the-LoopHigh-stakes actions (refunds, database writes, emails) that pause for approval before executing.
+## 2. Choosing the Right Agent Architecture Pattern
+
+Choose the simplest architecture that meets your requirements. Start with a single agent and introduce more complex patterns
+only when the task requires additional capabilities.
+
+| Pattern | Best For | Example |
+|---------|----------|---------|
+| Single ReAct Agent | Straightforward tasks requiring reasoning and tool execution. | A customer support agent that checks order status using APIs. |
+| Router + Specialists | Applications handling different types of requests that require specialised agents, prompts, or tools. | A router directs billing questions to a Billing Agent and technical issues to a Support Agent. |
+| Supervisor / Multi-Agent | Complex workflows requiring coordination between multiple specialised agents. | A Supervisor delegates research, coding, and review tasks to separate agents and combines their results. |
+| Human-in-the-Loop (HITL) | Workflows involving sensitive or high-risk actions that require human approval. Can be combined with other patterns. | An agent requests approval before issuing refunds, modifying databases, or sending emails. |
+
+### Key Considerations
+
+- **Start Simple:** Use a Single ReAct Agent when one agent can handle the required tasks.
+- **Introduce Routing:** Use Router + Specialists when different requests require distinct capabilities.
+- **Add Coordination:** Use Supervisor / Multi-Agent when tasks require collaboration between multiple specialised agents.
+- **Enforce Human Approval:** Incorporate HITL when actions require explicit authorisation before execution.
+
+> **Design Principle:** Avoid unnecessary multi-agent complexity.
+> Choose an architecture based on task requirements, tool usage,
+> security considerations, and operational complexity.
 
 ## 3. Architecture Design:
 ```mermaid
