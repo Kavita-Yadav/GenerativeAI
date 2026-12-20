@@ -1,4 +1,6 @@
-1. The 5 Core Architectural Layers
+# AI Agent Architecture: Design Patterns, Production Structure & Security
+
+## 1. The 5 Core Architectural Layers
 - API & Gateway Layer (api/): Handles authentication, rate limiting, streaming responses (SSE/WebSockets), and request validation via FastAPI before anything reaches the agent.
 - Orchestration & Core Logic (agent/): The brain of the system.
   * agent.py: Defines the agent graph/workflow, system prompts, and routing logic (e.g., deciding whether to call a tool, ask a clarifying question, or respond directly).
@@ -13,12 +15,12 @@
   * Input/Output Guardrails: Blocks prompt injections, redacts PII, and validates structured outputs before returning them to the user.
   * Tracing & Evals: Logs every LLM call, token cost, latency, and tool argument using tools like LangSmith, Arize Phoenix, or OpenTelemetry.
 
-2. Choosing the Right PatternKeep the design as simple as the task allows before adding multi-agent complexity:PatternBest ForSingle ReAct 
+## 2. Choosing the Right PatternKeep the design as simple as the task allows before adding multi-agent complexity:PatternBest ForSingle ReAct 
 AgentStandard assistants (e.g., order tracking, Q&A) with 3–8 tools.Router + SpecialistsDistinct intents (e.g., billing vs. technical support) 
 that need separate prompts and tools.Supervisor / Multi-AgentComplex workflows where one planner splits work across parallel sub-agents.
 Human-in-the-LoopHigh-stakes actions (refunds, database writes, emails) that pause for approval before executing.
 
-3. Architecture Design:
+## 3. Architecture Design:
 ```mermaid
 flowchart TD
     User(["User / Client"])
@@ -109,7 +111,7 @@ flowchart TD
     Tracing -.-> Logs
 ```
 
-4. Production level agent structure:
+## 4. Production level agent structure:
 ```
 ai-agent-service/
 ├── README.md                # Project overview, setup, usage, and examples
@@ -172,7 +174,7 @@ ai-agent-service/
 └── logs/                    # Audit logs (who called what tool & when)
 ```
 
-5. Directory & File Descriptions:
+## 5. Directory & File Descriptions:
 
 | Path | Description |
 | :--- | :--- |
@@ -218,7 +220,7 @@ ai-agent-service/
 | `data/` | Sample data (`example.json`) and `knowledge_base/` documents. |
 | `logs/` | Audit logs (who called what tool & when). |
 
-6. Agent Security: It can't be achieved in 1 step or 1 layer. Security of agent is a multi layer architecture.
+## 6. Agent Security: It can't be achieved in 1 step or 1 layer. Security of agent is a multi layer architecture.
   - API & User Access Layer (api/): 
     * Authentication & Authorization (api/auth.py or middleware in api/main.py): Verifies who the user is (JWT, OAuth2, API keys) and extracts their user_id, role, 
     and tenant_id before the request ever reaches the agent.
