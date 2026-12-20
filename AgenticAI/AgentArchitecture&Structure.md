@@ -454,7 +454,7 @@ This makes embeddings useful for:
 >
 > Embeddings become valuable when **semantic retrieval, similarity matching, or scalable access to large datasets** is required.
 
-### Simple Rule of Thumb: When Do We Need Embeddings?
+### Simple Rule of Thumb:
 
 | Agent Requirement | Need Embeddings? |
 |-------------------|------------------|
