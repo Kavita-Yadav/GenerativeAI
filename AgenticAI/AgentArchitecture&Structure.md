@@ -470,6 +470,4 @@ This makes embeddings useful for:
 
 ### Just remember this distinction:
 
-Agentic AI is about decision-making and taking actions. Embeddings are an optional capability that helps agents retrieve and compare information.
-
-An agent can exist without embeddings, and embeddings can be used without an agent.
+Agentic AI is about decision-making and taking actions. Embeddings are an optional capability that helps agents retrieve and compare information. An agent can exist without embeddings, and embeddings can be used without an agent.
